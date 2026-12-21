@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 using Soenneker.Enums.DeployEnvironment;
@@ -62,12 +61,6 @@ public class Program
         LoggerConfigurationExtension.BuildBootstrapLoggerAndSetGloballySync(envEnum);
 
         IHostBuilder? host = Host.CreateDefaultBuilder(args)
-            .ConfigureAppConfiguration((hostingContext, builder) =>
-            {
-                builder.SetBasePath(hostingContext.HostingEnvironment.ContentRootPath);
-
-                builder.Build();
-            })
             .UseSerilog()
             .ConfigureServices((_, services) => {
                 Startup.ConfigureServices(services); });
